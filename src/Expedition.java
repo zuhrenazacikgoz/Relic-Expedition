@@ -196,6 +196,7 @@ public class Expedition {
             map[row][column] = '.';
         }
 
+
         else if (destination == 'H') {
             energy -= 2;
 
@@ -229,6 +230,7 @@ public class Expedition {
             else {
                 status = "ABANDONED";
                 return "ABANDONED";
+
             }
         }
 
@@ -284,6 +286,7 @@ public class Expedition {
 
     public String renderMap() {
 
+
         if (map.length == 0) {
             return "";
         }
@@ -300,10 +303,12 @@ public class Expedition {
                     result.append(map[i][j]);
                 }
 
+
                 if (j < map[i].length - 1) {
                     result.append(' ');
                 }
             }
+
 
             if (i < map.length - 1) {
                 result.append('\n');
