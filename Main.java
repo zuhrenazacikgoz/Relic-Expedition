@@ -1,5 +1,8 @@
 
 import java.util.Scanner;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class Main {
 
@@ -144,6 +147,52 @@ public class Main {
                 System.out.println("Total moves: " + game.getMoves());
                 System.out.println("Remaining energy: " + game.getEnergy());
                 System.out.println("Final score: " + game.getScore());
+
+                System.out.print("Enter your name: ");
+                String playerName;
+
+                while (true) {
+                    playerName = scanner.nextLine().trim();
+
+                    if (playerName.matches("[A-Za-z0-9_-]{1,20}")) {
+                        break;
+                    }
+
+                    System.out.println("Invalid name! Use 1-20 letters, numbers, _ or -.");
+                    System.out.print("Enter your name again: ");
+                }
+
+                try {
+                    Files.createDirectories(Paths.get("data"));
+                } catch (IOException e) {
+                    System.out.println("Could not create data directory.");
+                }
+
+                boolean saved = ResultStore.appendResult(
+                        "data/results.txt",
+                        playerName,
+                        game.getScore(),
+                        game.getStatus()
+                );
+
+
+                if (saved) {
+                    System.out.println("Result saved successfully!");
+                } else {
+                    System.out.println("Could not save your result.");
+                }
+
+
+                String[][] records = ResultStore.loadRecords("data/results.txt");
+
+                int highestScore = ResultStore.highestWinningScore(records);
+
+                if (highestScore == -1) {
+                    System.out.println("No winning record available.");
+                } else {
+                    System.out.println("Highest winning score: " + highestScore);
+                }
+
                 System.out.println("=================================");
 
             }
